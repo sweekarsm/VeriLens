@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+:root {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --vl-bg: #09090b;
+  --vl-surface: #111114;
+  --vl-surface-elevated: #18181b;
+  --vl-border: #27272a;
+  --vl-text: #f4f4f5;
+  --vl-muted: #a1a1aa;
+}
+
+[data-theme="light"] {
+  --vl-bg: #f4f4f5;
+  --vl-surface: #ffffff;
+  --vl-surface-elevated: #fafafa;
+  --vl-border: #d4d4d8;
+  --vl-text: #09090b;
+  --vl-muted: #52525b;
+}
+
+html,
+body {
+  background-color: var(--vl-bg);
+  color: var(--vl-text);
+  font-family: var(--font-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.vl-card {
+  background-color: var(--vl-surface);
+  border: 1px solid var(--vl-border);
+}
+
+.vl-card-elevated {
+  background-color: var(--vl-surface-elevated);
+  border: 1px solid var(--vl-border);
+}

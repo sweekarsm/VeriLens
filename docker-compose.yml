@@ -1,0 +1,30 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      - VERILENS_COMPUTE_PROFILE=${VERILENS_COMPUTE_PROFILE:-lite}
+      - MEDIA_RETENTION_HOURS=${MEDIA_RETENTION_HOURS:-24}
+      - VERILENS_DATA_DIR=/app/data
+      - DATABASE_URL=${DATABASE_URL:-sqlite+aiosqlite:////app/data/verilens.db}
+    volumes:
+      - verilens_data:/app/data
+
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+      args:
+        NEXT_PUBLIC_API_ORIGIN: http://api:8000
+    ports:
+      - "3000:3000"
+    environment:
+      - NEXT_PUBLIC_API_ORIGIN=http://api:8000
+    depends_on:
+      - api
+
+volumes:
+  verilens_data:

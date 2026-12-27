@@ -1,0 +1,139 @@
+version: 1
+default_fusion_mode: quality_aware_log_odds
+default_timeout_sec: 15.0
+
+models:
+  - id: siglip_dinov2
+    slot: M1
+    display_name: "SigLIP2 + DINOv2 LoRA Ensemble"
+    modality: image
+    role: primary_genai
+    repo_id: "Bombek1/ai-image-detector-siglip-dinov2"
+    plugin_class: "app.models.siglip_dinov2.SigLIPDinoV2Detector"
+    mock_class: "app.models.mock_detectors.MockSigLIPDinoV2Detector"
+    specialty: "Modern diffusion & photorealistic GenAI (Flux, SD3.5, GPT-Image-1, Midjourney v6, Imagen)"
+    explainability: "Patch-level DINOv2 / attention rollout map"
+    enabled: true
+    requires_face: false
+    degradation_sensitivity: 0.15
+    base_weight: 0.36
+    threshold: 0.50
+    vram_mb_lite: 480
+    vram_mb_standard: 2200
+    profiles:
+      mock:
+        backend: mock
+      lite:
+        backend: onnx_or_torch_lite
+        precision: fp32
+      standard:
+        backend: torch_fp16
+        precision: fp16
+
+  - id: community_vit
+    slot: M2
+    display_name: "Community Forensics ViT-Small (384px)"
+    modality: image
+    role: breadth_vit
+    repo_id: "buildborderless/CommunityForensics-DeepfakeDet-ViT"
+    plugin_class: "app.models.community_vit.CommunityForensicsViTDetector"
+    mock_class: "app.models.mock_detectors.MockCommunityViTDetector"
+    specialty: "Broad generalization across 4,800+ generative models (CVPR 2025)"
+    explainability: "ViT attention / Grad-CAM overlay"
+    enabled: true
+    requires_face: false
+    degradation_sensitivity: 0.25
+    base_weight: 0.28
+    threshold: 0.50
+    vram_mb_lite: 320
+    vram_mb_standard: 1400
+    profiles:
+      mock:
+        backend: mock
+      lite:
+        backend: onnx_or_torch_lite
+        precision: int8_or_fp32
+      standard:
+        backend: torch_fp16
+        precision: fp16
+
+  - id: siglip_face
+    slot: M3
+    display_name: "SigLIP2-512 Deepfake Face Classifier"
+    modality: image
+    role: face_specialist
+    repo_id: "prithivMLmods/deepfake-detector-model-v1"
+    plugin_class: "app.models.siglip_face.SigLIPFaceDetector"
+    mock_class: "app.models.mock_detectors.MockSigLIPFaceDetector"
+    specialty: "High-resolution facial synthesis, face swaps, and synthetic portraits (1.3x aligned crops)"
+    explainability: "Face-region Grad-CAM heatmap"
+    enabled: true
+    requires_face: true
+    degradation_sensitivity: 0.30
+    base_weight: 0.22
+    threshold: 0.50
+    vram_mb_lite: 360
+    vram_mb_standard: 1500
+    profiles:
+      mock:
+        backend: mock
+      lite:
+        backend: onnx_or_torch_lite
+        precision: fp16_or_fp32
+      standard:
+        backend: torch_fp16
+        precision: fp16
+
+  - id: trufor_pixel
+    slot: M4
+    display_name: "TruFor (Noiseprint++ + ELA/FFT)"
+    modality: image
+    role: pixel_localization
+    repo_id: "grip-unina/TruFor"
+    plugin_class: "app.models.trufor_pixel.TruForPixelDetector"
+    mock_class: "app.models.mock_detectors.MockTruForPixelDetector"
+    specialty: "Localized splicing, Photoshop edits, inpainting, and noise-pattern inconsistencies"
+    explainability: "Pixel Forgery Mask + ELA + 2D FFT Spectrum"
+    enabled: true
+    requires_face: false
+    degradation_sensitivity: 0.85
+    base_weight: 0.14
+    threshold: 0.50
+    vram_mb_lite: 120
+    vram_mb_standard: 1800
+    profiles:
+      mock:
+        backend: mock
+      lite:
+        backend: opencv_ela_fft
+        precision: fp32
+      standard:
+        backend: trufor_torch
+        precision: fp16
+
+  - id: genconvit_ed_vae
+    slot: TrackA
+    display_name: "GenConViT (ED + VAE Face-Swap)"
+    modality: video
+    role: video_face_swap
+    repo_id: "Deressa/GenConViT"
+    plugin_class: "app.models.genconvit_vid.GenConViTDetector"
+    mock_class: "app.models.mock_detectors.MockGenConViTVideoDetector"
+    specialty: "Multi-face identity tracking & temporal face-swap/reenactment forensics"
+    explainability: "Per-tracklet temporal anomaly strip & face bounding boxes"
+    enabled: true
+    requires_face: true
+    degradation_sensitivity: 0.30
+    base_weight: 0.38
+    threshold: 0.50
+    vram_mb_lite: 450
+    vram_mb_standard: 2400
+    profiles:
+      mock:
+        backend: mock
+      lite:
+        backend: sampled_16f
+        precision: fp32
+      standard:
+        backend: full_32f_fp16
+        precision: fp16
