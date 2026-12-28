@@ -21,9 +21,12 @@ export function RadialVerdictGauge({ verdict }: { verdict: Verdict }) {
   const isHighRisk = pct >= 0.5;
 
   return (
-    <div className="vl-card rounded-2xl p-5 space-y-4" data-testid="verdict-gauge">
+    <div className="vl-card cp-corners rounded-lg p-5 space-y-4" data-testid="verdict-gauge">
       <div className="flex items-center justify-between gap-2">
-        <span className="flex items-center gap-1.5 text-xs font-mono-tech uppercase tracking-wider text-zinc-400">
+        <span
+          className="flex items-center gap-1.5 font-pixel text-[11px] uppercase"
+          style={{ color: "var(--cp-cyan)" }}
+        >
           Overall Verdict
           <HelpTip
             align="left"
@@ -31,7 +34,7 @@ export function RadialVerdictGauge({ verdict }: { verdict: Verdict }) {
           />
         </span>
         <span
-          className={`rounded-full border px-2.5 py-0.5 text-[11px] font-mono-tech font-semibold ${meta.bgClass} ${meta.textClass} ${meta.borderClass}`}
+          className={`rounded border px-2.5 py-0.5 text-[10px] font-mono-tech font-bold uppercase ${meta.bgClass} ${meta.textClass} ${meta.borderClass}`}
         >
           {meta.label}
         </span>
@@ -41,31 +44,31 @@ export function RadialVerdictGauge({ verdict }: { verdict: Verdict }) {
         {VERDICT_PLAIN_SUMMARY[verdict.tier]}
       </p>
 
-      {/* Highlighted AI Risk Banner */}
+      {/* Highlighted Retro LED AI Risk Banner */}
       <div
-        className="relative overflow-hidden rounded-xl border p-3.5 transition-all"
+        className="relative overflow-hidden rounded-md border-2 p-3.5 transition-all"
         style={{
-          borderColor: `${meta.color}66`,
-          background: `linear-gradient(135deg, ${meta.color}22 0%, ${meta.color}0a 60%, transparent 100%)`,
-          boxShadow: `0 8px 26px -12px ${meta.color}66`,
+          borderColor: meta.color,
+          backgroundColor: "var(--vl-led-bg)",
+          boxShadow: `0 0 22px -6px ${meta.color}88, inset 0 2px 8px rgba(0,0,0,0.55)`,
         }}
       >
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
             <span
-              className="flex h-9 w-9 items-center justify-center rounded-lg text-white shadow-sm"
+              className="flex h-9 w-9 items-center justify-center rounded border border-white/25 text-white shadow-sm"
               style={{ backgroundColor: meta.color }}
             >
-              {isHighRisk ? <Flame className="h-4.5 w-4.5" /> : <ShieldCheck className="h-4.5 w-4.5" />}
+              {isHighRisk ? <Flame className="h-5 w-5" /> : <ShieldCheck className="h-5 w-5" />}
             </span>
             <div>
               <span
-                className="block text-[10px] font-mono-tech font-semibold uppercase tracking-wider"
+                className="block font-pixel text-[10px] uppercase tracking-wider"
                 style={{ color: meta.color }}
               >
-                Highlighted AI Risk
+                AI Risk Level
               </span>
-              <span className="text-[11px]" style={{ color: "var(--vl-muted)" }}>
+              <span className="text-[11px] font-mono-tech text-[#8eb0d4]">
                 Margin ± {(verdict.uncertainty_margin * 100).toFixed(1)}%
               </span>
             </div>
@@ -73,34 +76,33 @@ export function RadialVerdictGauge({ verdict }: { verdict: Verdict }) {
 
           <div className="text-right">
             <span
-              className="text-2xl sm:text-3xl font-extrabold font-mono-tech tracking-tight"
-              style={{ color: meta.color }}
+              className="font-pixel text-2xl sm:text-3xl tracking-tight"
+              style={{ color: meta.color, textShadow: `0 0 12px ${meta.color}88` }}
             >
               {formatPct(verdict.fake_probability, 1)}
             </span>
           </div>
         </div>
 
-        {/* Spectrum Risk Bar */}
         <div className="mt-3">
           <div
-            className="relative h-2 w-full rounded-full overflow-visible"
+            className="relative h-2.5 w-full rounded-sm overflow-visible"
             style={{
               background:
-                "linear-gradient(90deg, #10B981 0%, #14B8A6 28%, #F59E0B 55%, #F97316 78%, #EF4444 100%)",
+                "linear-gradient(90deg, #5ef2b6 0%, #5cc8ff 30%, #ffb454 58%, #ff7b54 80%, #ff5d78 100%)",
             }}
           >
             <motion.div
               initial={{ left: "0%" }}
               animate={{ left: `${riskPctDisplay}%` }}
               transition={{ duration: 0.85, ease: "easeOut" }}
-              className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 h-4 w-4 rounded-full border-2 border-white shadow-md"
+              className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 h-4 w-4 rounded-sm border-2 border-white shadow-md"
               style={{ backgroundColor: meta.color }}
             />
           </div>
-          <div className="mt-1.5 flex justify-between text-[10px] font-mono-tech" style={{ color: "var(--vl-muted)" }}>
-            <span>0% Real</span>
-            <span>50% Mixed</span>
+          <div className="mt-1.5 flex justify-between text-[10px] font-mono-tech text-[#8eb0d4]">
+            <span>0% REAL</span>
+            <span>50% MIXED</span>
             <span>100% AI</span>
           </div>
         </div>
@@ -115,7 +117,7 @@ export function RadialVerdictGauge({ verdict }: { verdict: Verdict }) {
               cy="80"
               r={radius}
               fill="none"
-              stroke="rgba(148, 163, 184, 0.22)"
+              stroke="rgba(92, 200, 255, 0.18)"
               strokeWidth="12"
             />
             <motion.circle
@@ -125,7 +127,7 @@ export function RadialVerdictGauge({ verdict }: { verdict: Verdict }) {
               fill="none"
               stroke={meta.color}
               strokeWidth="12"
-              strokeLinecap="round"
+              strokeLinecap="butt"
               strokeDasharray={circumference}
               initial={{ strokeDashoffset: circumference }}
               animate={{ strokeDashoffset }}
@@ -135,17 +137,17 @@ export function RadialVerdictGauge({ verdict }: { verdict: Verdict }) {
           </svg>
           <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
             <span
-              className="text-xl font-extrabold font-mono-tech tracking-tight"
+              className="font-pixel text-lg tracking-tight"
               style={{ color: meta.color }}
             >
               {formatPct(verdict.fake_probability, 1)}
             </span>
             <span
-              className="mt-1 rounded-full px-2 py-0.5 text-[9px] font-mono-tech font-bold uppercase tracking-wider"
+              className="mt-1 rounded px-2 py-0.5 text-[9px] font-pixel uppercase tracking-wider"
               style={{
-                backgroundColor: `${meta.color}24`,
+                backgroundColor: `${meta.color}26`,
                 color: meta.color,
-                border: `1px solid ${meta.color}55`,
+                border: `1px solid ${meta.color}66`,
               }}
             >
               AI Risk
@@ -154,20 +156,20 @@ export function RadialVerdictGauge({ verdict }: { verdict: Verdict }) {
         </div>
 
         <div className="flex-1 space-y-2.5 text-xs">
-          <div className="vl-surface-subtle rounded-xl p-2.5">
+          <div className="vl-surface-subtle rounded-md p-2.5">
             <span className="flex items-center gap-1 text-[10px] font-mono-tech uppercase text-zinc-400">
-              How reliable?
+              Reliability
               <HelpTip
                 align="right"
-                text="Measures how trustworthy this check is based on detector agreement and media quality (sharpness, compression, resolution)."
+                text="Measures how trustworthy this check is based on detector agreement and media quality."
               />
             </span>
             <div className="mt-1 flex items-center justify-between">
-              <span className="font-mono-tech text-sm font-semibold text-zinc-100">
+              <span className="font-mono-tech text-sm font-bold text-zinc-100">
                 {formatPct(verdict.reliability_score, 0)}
               </span>
               <span
-                className={`text-[11px] font-mono-tech font-semibold ${
+                className={`text-[10px] font-pixel ${
                   verdict.reliability_score >= 0.75
                     ? "text-emerald-400"
                     : verdict.reliability_score >= 0.5
@@ -178,27 +180,30 @@ export function RadialVerdictGauge({ verdict }: { verdict: Verdict }) {
                 {verdict.reliability_score >= 0.75
                   ? "HIGH"
                   : verdict.reliability_score >= 0.5
-                  ? "MODERATE"
+                  ? "MED"
                   : "LOW"}
               </span>
             </div>
-            <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-slate-500/25">
+            <div className="mt-1.5 h-2 w-full overflow-hidden rounded-sm bg-[#060d1b]/60">
               <div
-                className="h-full rounded-full bg-emerald-500 transition-all"
-                style={{ width: `${Math.round(verdict.reliability_score * 100)}%` }}
+                className="h-full transition-all"
+                style={{
+                  width: `${Math.round(verdict.reliability_score * 100)}%`,
+                  backgroundColor: "var(--cp-mint)",
+                }}
               />
             </div>
           </div>
 
-          <div className="vl-surface-subtle rounded-xl p-2.5">
+          <div className="vl-surface-subtle rounded-md p-2.5">
             <span className="text-[10px] font-mono-tech uppercase text-zinc-400">
-              Most likely type
+              Likely Type
             </span>
-            <p className="mt-0.5 font-semibold text-zinc-100">
+            <p className="mt-0.5 font-bold text-zinc-100">
               {SUSPECTED_TYPE_LABELS[verdict.suspected_type] ?? verdict.suspected_type}
             </p>
             <p className="mt-0.5 text-[10px] font-mono-tech text-zinc-500">
-              Method: {verdict.fusion_method}
+              {verdict.fusion_method}
             </p>
           </div>
         </div>

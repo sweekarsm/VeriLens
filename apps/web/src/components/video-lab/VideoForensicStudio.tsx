@@ -226,10 +226,11 @@ export function VideoForensicStudio({ report }: { report: ForensicReport }) {
               <YAxis domain={[0, 100]} tick={{ fill: "#a1a1aa", fontSize: 10 }} unit="%" />
               <Tooltip
                 contentStyle={{
-                  backgroundColor: "#111114",
-                  border: "1px solid #27272a",
-                  borderRadius: "8px",
+                  backgroundColor: "var(--vl-surface-elevated)",
+                  border: "1.5px solid var(--vl-border)",
+                  borderRadius: "6px",
                   fontSize: "12px",
+                  color: "var(--vl-text)",
                 }}
               />
               <ReferenceLine y={65} stroke="#F59E0B" strokeDasharray="4 4" />

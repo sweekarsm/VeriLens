@@ -47,7 +47,7 @@ export function PipelineStepper({
     <motion.div
       initial={{ opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
-      className="vl-card rounded-xl p-5"
+      className="vl-card cp-corners rounded-lg p-5"
       data-testid="pipeline-stepper"
     >
       <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-zinc-800/80">

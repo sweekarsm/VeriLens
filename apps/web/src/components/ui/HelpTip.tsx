@@ -47,7 +47,7 @@ export function HelpTip({ text, label = "More info", align = "center" }: HelpTip
         }}
         onFocus={() => setOpen(true)}
         onBlur={() => setOpen(false)}
-        className="inline-flex h-4 w-4 items-center justify-center rounded-full text-zinc-500 hover:text-indigo-500 focus:text-indigo-500 focus:outline-none transition-colors"
+        className="inline-flex h-4 w-4 items-center justify-center rounded-full text-zinc-500 hover:text-[var(--cp-cyan)] focus:text-[var(--cp-cyan)] focus:outline-none transition-colors"
       >
         <HelpCircle className="h-3.5 w-3.5" />
       </button>

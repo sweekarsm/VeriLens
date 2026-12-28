@@ -60,9 +60,16 @@ export function QuickGuideModal({ open, onClose }: QuickGuideModalProps) {
           >
             <div className="flex items-start justify-between gap-4 border-b border-zinc-800 pb-4">
               <div className="flex items-center gap-3">
-                <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-to-br from-sky-500 via-indigo-500 to-fuchsia-500 text-white shadow-md shadow-indigo-500/25">
-                  <ShieldCheck className="h-5 w-5" />
-                </span>
+        <span
+          className="flex h-9 w-9 items-center justify-center rounded-md border-2"
+          style={{
+            borderColor: "var(--cp-mint)",
+            backgroundColor: "rgba(94, 242, 182, 0.14)",
+            color: "var(--cp-mint)",
+          }}
+        >
+          <ShieldCheck className="h-5 w-5" />
+        </span>
                 <div>
                   <h2 className="text-lg font-semibold tracking-tight">How to use VeriLens</h2>
                   <p className="text-xs text-zinc-400">
@@ -183,7 +190,7 @@ export function QuickGuideModal({ open, onClose }: QuickGuideModalProps) {
               <button
                 type="button"
                 onClick={onClose}
-                className="rounded-lg bg-gradient-to-r from-sky-500 via-indigo-500 to-fuchsia-500 px-4 py-2 text-xs font-semibold text-white hover:brightness-110 transition-all shadow-md shadow-indigo-500/25"
+                className="rounded-md px-4 py-2 text-xs font-pixel uppercase cp-btn-primary"
               >
                 Got it, let&apos;s start
               </button>
