@@ -16,6 +16,7 @@ import {
   Sun,
 } from "lucide-react";
 import { fetchHealth } from "@/lib/api";
+import { AmbientParticleSphere } from "./AmbientParticleSphere";
 import { QuickGuideModal } from "./QuickGuideModal";
 
 const NAV_LINKS = [
@@ -38,35 +39,54 @@ export function AppShell({ children }: { children: ReactNode }) {
   });
 
   useEffect(() => {
-    document.documentElement.setAttribute("data-theme", lightMode ? "light" : "dark");
+    try {
+      const saved = window.localStorage.getItem("verilens_theme");
+      if (saved === "light") setLightMode(true);
+    } catch {
+      // ignore storage access issues
+    }
+  }, []);
+
+  useEffect(() => {
+    const theme = lightMode ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", theme);
+    try {
+      window.localStorage.setItem("verilens_theme", theme);
+    } catch {
+      // ignore storage access issues
+    }
   }, [lightMode]);
 
   const profileLabel = health?.compute_profile ?? "lite";
   const profileTitle =
     profileLabel === "mock"
-      ? "Running in fast test/demo mode (synthetic detector outputs)"
+      ? "Running in fast test/demo mode"
       : profileLabel === "standard"
       ? "Running full GPU ensemble mode"
-      : "Running lightweight local CPU mode";
+      : "Running lightweight local mode";
 
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="relative min-h-screen flex flex-col">
+      <AmbientParticleSphere />
+
       <header
-        className="sticky top-0 z-40 border-b backdrop-blur-md"
+        className="sticky top-0 z-40 border-b backdrop-blur-xl transition-colors"
         style={{
-          backgroundColor: "color-mix(in srgb, var(--vl-bg) 88%, transparent)",
+          backgroundColor: "var(--vl-header-bg)",
           borderColor: "var(--vl-border)",
         }}
       >
         <div className="mx-auto flex h-14 max-w-[1440px] items-center justify-between px-4 sm:px-6">
-          <div className="flex items-center gap-6">
+          <div className="flex items-center gap-5">
             <Link href="/" className="flex items-center gap-2.5 font-semibold tracking-tight">
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-500/15 border border-emerald-500/40 text-emerald-400">
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-sky-500 via-indigo-500 to-fuchsia-500 text-white shadow-md shadow-indigo-500/25">
                 <ShieldCheck className="h-4 w-4" />
               </span>
-              <span className="text-base">VeriLens</span>
-              <span className="hidden sm:inline-block rounded border px-1.5 py-0.5 text-[10px] font-mono-tech uppercase tracking-wider text-zinc-400 border-zinc-800">
-                Forensic Lab
+              <span className="text-base" style={{ color: "var(--vl-text)" }}>
+                VeriLens
+              </span>
+              <span className="hidden sm:inline-block rounded-full border border-indigo-400/30 bg-indigo-500/10 px-2 py-0.5 text-[10px] font-mono-tech uppercase tracking-wider text-indigo-400">
+                Studio
               </span>
             </Link>
 
@@ -79,10 +99,8 @@ export function AppShell({ children }: { children: ReactNode }) {
                   <Link
                     key={item.href}
                     href={item.href}
-                    className={`flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
-                      active
-                        ? "bg-zinc-800 text-zinc-100 border border-zinc-700"
-                        : "text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800/50"
+                    className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition-all ${
+                      active ? "vl-nav-active shadow-sm" : "vl-nav-idle"
                     }`}
                   >
                     <Icon className="h-3.5 w-3.5" />
@@ -96,37 +114,55 @@ export function AppShell({ children }: { children: ReactNode }) {
           <div className="flex items-center gap-2">
             <div
               title={profileTitle}
-              className="hidden sm:flex items-center gap-2 rounded-full border border-zinc-800 bg-zinc-900/70 px-3 py-1 text-xs font-mono-tech cursor-help"
+              className="vl-surface-subtle hidden sm:flex items-center gap-2 rounded-full px-3 py-1 text-xs font-mono-tech cursor-help"
             >
-              <Activity className={`h-3 w-3 ${health?.status === "ok" ? "text-emerald-400" : "text-amber-400"}`} />
-              <span className="text-zinc-400">MODE:</span>
-              <span className="text-emerald-400 uppercase">{profileLabel}</span>
+              <Activity
+                className={`h-3 w-3 ${
+                  health?.status === "ok" ? "text-emerald-500" : "text-amber-500"
+                }`}
+              />
+              <span style={{ color: "var(--vl-muted)" }}>READY</span>
+              <span className="text-sky-500 uppercase font-semibold">{profileLabel}</span>
             </div>
 
             <button
               type="button"
               onClick={() => setGuideOpen(true)}
               data-testid="open-guide-button"
-              className="flex items-center gap-1.5 rounded-md border border-zinc-800 bg-zinc-900/70 px-2.5 py-1.5 text-xs font-medium text-zinc-200 hover:border-emerald-500/40 hover:text-emerald-300 transition-colors"
+              className="vl-surface-subtle flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium hover:border-indigo-400/50 transition-colors"
+              style={{ color: "var(--vl-text-secondary)" }}
             >
-              <HelpCircle className="h-3.5 w-3.5" />
+              <HelpCircle className="h-3.5 w-3.5 text-indigo-400" />
               <span className="hidden sm:inline">How to use</span>
             </button>
 
             <button
               type="button"
               onClick={() => setLightMode((v) => !v)}
-              title="Toggle high-contrast light/dark theme"
+              title={lightMode ? "Switch to Dark Mode" : "Switch to Light Mode"}
               aria-label="Toggle theme"
-              className="flex h-8 w-8 items-center justify-center rounded-md border border-zinc-800 text-zinc-400 hover:text-zinc-100 hover:border-zinc-700 transition-colors"
+              className="vl-surface-subtle flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium hover:border-indigo-400/50 transition-colors"
+              style={{ color: "var(--vl-text-secondary)" }}
             >
-              {lightMode ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4" />}
+              {lightMode ? (
+                <>
+                  <Moon className="h-3.5 w-3.5 text-indigo-600" />
+                  <span className="hidden sm:inline">Dark</span>
+                </>
+              ) : (
+                <>
+                  <Sun className="h-3.5 w-3.5 text-amber-400" />
+                  <span className="hidden sm:inline">Light</span>
+                </>
+              )}
             </button>
           </div>
         </div>
       </header>
 
-      <main className="mx-auto w-full max-w-[1440px] flex-1 px-4 py-6 sm:px-6">{children}</main>
+      <main className="relative z-10 mx-auto w-full max-w-[1440px] flex-1 px-4 py-6 sm:px-6">
+        {children}
+      </main>
       <QuickGuideModal open={guideOpen} onClose={() => setGuideOpen(false)} />
     </div>
   );

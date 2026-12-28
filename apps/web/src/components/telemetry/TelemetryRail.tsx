@@ -68,21 +68,6 @@ export function TelemetryRail({ report }: { report: ForensicReport }) {
     <div className="space-y-4">
       <RadialVerdictGauge verdict={report.verdict} />
 
-      {/* Executive Forensic Explanation */}
-      <div className="vl-card rounded-xl p-4">
-        <h3 className="text-xs font-mono-tech uppercase tracking-wider text-zinc-400">
-          Executive Forensic Reasoning
-        </h3>
-        <ul className="mt-3 space-y-2 text-xs leading-relaxed text-zinc-200">
-          {report.verdict.explanation_bullets.map((bullet, idx) => (
-            <li key={idx} className="flex items-start gap-2">
-              <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400" />
-              <span>{bullet}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
-
       {/* Model Breakdown Bar Chart */}
       <div className="vl-card rounded-xl p-4">
         <div className="flex items-center justify-between">
@@ -110,10 +95,11 @@ export function TelemetryRail({ report }: { report: ForensicReport }) {
               />
               <Tooltip
                 contentStyle={{
-                  backgroundColor: "#111114",
-                  border: "1px solid #27272a",
+                  backgroundColor: "var(--vl-surface-elevated)",
+                  border: "1px solid var(--vl-border)",
                   borderRadius: "8px",
                   fontSize: "12px",
+                  color: "var(--vl-text)",
                 }}
                 formatter={(val: unknown, _name: unknown, item: { payload?: (typeof chartData)[0] }) => [
                   `${val}% (wt ${item?.payload?.weightPct ?? 0}%)`,

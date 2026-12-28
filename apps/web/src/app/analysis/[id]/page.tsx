@@ -3,12 +3,12 @@
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useQuery } from "@tanstack/react-query";
-import { ArrowLeft, Loader2, ShieldAlert } from "lucide-react";
+import { ArrowLeft, CheckCircle2, Loader2, ShieldAlert, Sparkles } from "lucide-react";
 import { ImageForensicInspector } from "@/components/image-lab/ImageForensicInspector";
 import { TelemetryRail } from "@/components/telemetry/TelemetryRail";
 import { VideoForensicStudio } from "@/components/video-lab/VideoForensicStudio";
 import { fetchReport } from "@/lib/api";
-import { formatTimestamp } from "@/lib/formatters";
+import { VERDICT_META, formatPct, formatTimestamp } from "@/lib/formatters";
 import type { ForensicReport } from "@/lib/types";
 
 function isForensicReport(data: unknown): data is ForensicReport {
@@ -61,6 +61,11 @@ export default function AnalysisDetailPage() {
   }
 
   const report = data;
+  const isAiVerdict =
+    report.verdict.tier === "HIGH_CONFIDENCE_FAKE" ||
+    report.verdict.tier === "LIKELY_MANIPULATED" ||
+    (report.verdict.tier === "INCONCLUSIVE" && report.verdict.fake_probability >= 0.5);
+  const verdictMeta = VERDICT_META[report.verdict.tier];
 
   return (
     <div className="space-y-5">
@@ -93,12 +98,65 @@ export default function AnalysisDetailPage() {
 
       {/* 65% / 35% Two-Column Forensic Studio Layout */}
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-[65%_minmax(0,1fr)] items-start">
-        <div>
+        <div className="space-y-5">
           {report.media_type === "video" ? (
             <VideoForensicStudio report={report} />
           ) : (
             <ImageForensicInspector report={report} />
           )}
+
+          {/* Simple Overall Result Banner below media viewer */}
+          <div
+            data-testid="simple-verdict-banner"
+            className={`vl-card rounded-2xl p-6 flex flex-wrap items-center justify-between gap-4 border-2 transition-all ${
+              isAiVerdict
+                ? "border-red-500/60 bg-red-500/[0.10] shadow-[0_12px_36px_-14px_rgba(239,68,68,0.45)]"
+                : "border-emerald-500/60 bg-emerald-500/[0.10] shadow-[0_12px_36px_-14px_rgba(16,185,129,0.45)]"
+            }`}
+          >
+            <div className="flex items-center gap-4">
+              <div
+                className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl text-white shadow-lg ${
+                  isAiVerdict
+                    ? "bg-gradient-to-br from-red-500 to-rose-600 shadow-red-500/30"
+                    : "bg-gradient-to-br from-emerald-500 to-green-600 shadow-emerald-500/30"
+                }`}
+              >
+                {isAiVerdict ? (
+                  <Sparkles className="h-7 w-7" />
+                ) : (
+                  <CheckCircle2 className="h-7 w-7" />
+                )}
+              </div>
+
+              <div>
+                <span
+                  className="block text-[11px] font-mono-tech uppercase tracking-wider"
+                  style={{ color: "var(--vl-muted)" }}
+                >
+                  Overall Result
+                </span>
+                <p
+                  className={`text-3xl sm:text-4xl font-extrabold tracking-tight ${
+                    isAiVerdict ? "text-red-500" : "text-emerald-500"
+                  }`}
+                >
+                  {isAiVerdict ? "AI" : "Real"}
+                </p>
+              </div>
+            </div>
+
+            <div className="flex flex-col sm:items-end gap-1">
+              <span
+                className={`inline-flex items-center rounded-full border px-3 py-1 text-xs font-mono-tech font-semibold ${verdictMeta.bgClass} ${verdictMeta.textClass} ${verdictMeta.borderClass}`}
+              >
+                {verdictMeta.label}
+              </span>
+              <span className="text-xs font-mono-tech" style={{ color: "var(--vl-muted)" }}>
+                AI Risk: {formatPct(report.verdict.fake_probability, 1)}
+              </span>
+            </div>
+          </div>
         </div>
         <div>
           <TelemetryRail report={report} />

@@ -60,7 +60,7 @@ export function QuickGuideModal({ open, onClose }: QuickGuideModalProps) {
           >
             <div className="flex items-start justify-between gap-4 border-b border-zinc-800 pb-4">
               <div className="flex items-center gap-3">
-                <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-emerald-500/40 bg-emerald-500/15 text-emerald-400">
+                <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-to-br from-sky-500 via-indigo-500 to-fuchsia-500 text-white shadow-md shadow-indigo-500/25">
                   <ShieldCheck className="h-5 w-5" />
                 </span>
                 <div>
@@ -183,7 +183,7 @@ export function QuickGuideModal({ open, onClose }: QuickGuideModalProps) {
               <button
                 type="button"
                 onClick={onClose}
-                className="rounded-lg bg-emerald-500 px-4 py-2 text-xs font-semibold text-zinc-950 hover:bg-emerald-400 transition-colors"
+                className="rounded-lg bg-gradient-to-r from-sky-500 via-indigo-500 to-fuchsia-500 px-4 py-2 text-xs font-semibold text-white hover:brightness-110 transition-all shadow-md shadow-indigo-500/25"
               >
                 Got it, let&apos;s start
               </button>

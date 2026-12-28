@@ -86,10 +86,11 @@ export default function ModelObservatoryPage() {
               <YAxis domain={[75, 100]} tick={{ fill: "#a1a1aa", fontSize: 10 }} unit="%" />
               <Tooltip
                 contentStyle={{
-                  backgroundColor: "#111114",
-                  border: "1px solid #27272a",
+                  backgroundColor: "var(--vl-surface-elevated)",
+                  border: "1px solid var(--vl-border)",
                   borderRadius: "8px",
                   fontSize: "12px",
+                  color: "var(--vl-text)",
                 }}
               />
               <Bar dataKey="auroc" name="AUROC %" fill="#10B981" radius={[4, 4, 0, 0]} isAnimationActive={false} />
